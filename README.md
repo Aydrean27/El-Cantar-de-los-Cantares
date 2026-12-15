@@ -8,7 +8,7 @@ Abre `index.html` en un navegador moderno.
 
 ## Paleta intermedia
 
-La página usa una mezcla de tonos medios de las dos referencias: papel ocre `#E6BC7A`, oro claro `#F9D978`, ámbar `#E7A92E`, terracota `#C05425`, olivo `#414A1A`, nogal `#4C2F18` y marrón olivo tostado `#86421F`. El modo oscuro cambia el fondo a olivo y las superficies a nogal.
+La página usa una mezcla de tonos medios de las dos referencias: fondo marfil dorado `#FAEBCB`, ocre `#E6BC7A`, oro claro `#F9D978`, ámbar `#E7A92E`, terracota `#C05425`, olivo `#414A1A`, nogal `#4C2F18` y marrón olivo profundo `#584718`. El modo oscuro cambia el fondo a olivo y las superficies a nogal.
 
 ## Personalizar
 

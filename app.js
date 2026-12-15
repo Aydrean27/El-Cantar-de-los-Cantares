@@ -60,7 +60,7 @@
     renderBookings();
   }
   function setLanguage(lang, notify) { prefs.lang=lang;savePrefs();applyLanguage();updateProfile();if(notify)toast(t("Idioma actualizado","Language updated")); }
-  function setTheme(theme, notify) { prefs.theme=theme;root.dataset.theme=theme;root.classList.toggle("dark",theme==="dark");const meta=$('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#414A1A":"#E6BC7A";savePrefs();applyLanguage();if(notify)toast(t("Tema actualizado","Theme updated")); }
+  function setTheme(theme, notify) { prefs.theme=theme;root.dataset.theme=theme;root.classList.toggle("dark",theme==="dark");const meta=$('meta[name="theme-color"]');if(meta)meta.content=theme==="dark"?"#414A1A":"#FAEBCB";savePrefs();applyLanguage();if(notify)toast(t("Tema actualizado","Theme updated")); }
   function effectiveSeason() {
     if(prefs.season!=="auto") return prefs.season;
     const d=new Date(),m=d.getMonth()+1,day=d.getDate();
@@ -91,7 +91,7 @@
     window.setTimeout(()=>{el.classList.add("out");window.setTimeout(()=>el.remove(),280);},3200);
   }
   let currentTab="home",transitionTimer=0;
-  function playTabTransition(){const stage=$("#tabTransition");if(!stage||!prefs.motion||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stage.dataset.season=prefs.effects?effectiveSeason():"standard";stage.classList.remove("playing");void stage.offsetWidth;stage.classList.add("playing");window.clearTimeout(transitionTimer);transitionTimer=window.setTimeout(()=>stage.classList.remove("playing"),1850);}
+  function playTabTransition(){const stage=$("#tabTransition");if(!stage||!prefs.motion||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stage.dataset.season=prefs.effects?effectiveSeason():"standard";stage.classList.remove("playing");void stage.offsetWidth;stage.classList.add("playing");window.clearTimeout(transitionTimer);transitionTimer=window.setTimeout(()=>stage.classList.remove("playing"),2350);}
   function activateTab(name,scroll) {
     const target=$("#tab-"+name);if(!target)return;if(currentTab!==name){playTabTransition();currentTab=name;}
     $$(".tab-panel").forEach(el=>{const active=el===target;el.classList.toggle("active",active);el.hidden=!active;});
@@ -151,7 +151,7 @@
   observeReveals();
   document.querySelector("main").id="inicio";
   $("#yearNow").textContent=new Date().getFullYear();
-  root.dataset.theme=prefs.theme;root.classList.toggle("dark",prefs.theme==="dark");const themeMeta=$('meta[name="theme-color"]');if(themeMeta)themeMeta.content=prefs.theme==="dark"?"#414A1A":"#E6BC7A";applyMotion();applyLanguage();updateSettings();renderSeason();updateProfile();
+  root.dataset.theme=prefs.theme;root.classList.toggle("dark",prefs.theme==="dark");const themeMeta=$('meta[name="theme-color"]');if(themeMeta)themeMeta.content=prefs.theme==="dark"?"#414A1A":"#FAEBCB";applyMotion();applyLanguage();updateSettings();renderSeason();updateProfile();
   $("#seasonSelect").value=prefs.season;
   $$(".nav-link").forEach(btn=>btn.addEventListener("click",()=>activateTab(btn.dataset.tab)));
   $$("[data-go-tab]").forEach(btn=>btn.addEventListener("click",()=>{activateTab(btn.dataset.goTab);if($("#accountDialog").open)$("#accountDialog").close();}));
